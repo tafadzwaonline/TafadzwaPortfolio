@@ -1,4 +1,4 @@
-﻿@page "/project-6"
+@page "/project-6"
 
 @layout HeaderLayout
 
@@ -28,26 +28,30 @@
                             Project Overview
                         </h2>
                         <p class="project-details__desc-para">
-                            Introducing a web system allows users to enter their gross salary to calculate the possible net salary.
-                            The tax tables used for calculations were sourced from the ZIMRA (Zimbabwe Revenue Authority) website. 
+                            Salari is a net salary calculator built with Blazor Server. It allows users to enter their gross salary and estimate their net income. To eliminate static tax table maintenance, the system dynamically consumes a custom ZIMRA PAYE Tax Tables API (<strong><a href="https://tafadzwakahwai.ddns.net/ZimraApi/" target="_blank" rel="noreferrer" style="font-weight: bold; color: #0073b1; text-decoration: underline;">https://tafadzwakahwai.ddns.net/ZimraApi/</a></strong>).
+                        </p>
+                        <p class="project-details__desc-para">
+                            The supporting background API automatically scrapes the official Pay-As-You-Earn (PAYE) income tax tables for both USD and ZWG currencies directly from the ZIMRA portal. It uses a scraper-first architecture to find the PDF downloads, extracts the tax bands on-the-fly using <code>PdfPig</code>, and implements persistent disk caching for high performance and fallback reliability.
+                        </p>
+                        <p class="project-details__desc-para">
                             Feel free to check out the Project by visiting the <strong>Project Link</strong> below.
                         </p>
-
-
                     </div>
                 </div>
                 <div class="project-details__tools-used">
                     <h2 class="project-details__content-title">Tools Used</h2>
                     <div class="skills">
-                        <div class="skills__skill">HTML</div>
-                        <div class="skills__skill">CSS</div>
-                        <div class="skills__skill">JavaScript</div>
-                        <div class="skills__skill">Bootstrap 5</div>
+                        <div class="skills__skill">Blazor Server</div>
+                        <div class="skills__skill">ASP.NET Core Web API</div>
+                        <div class="skills__skill">.NET 8.0</div>
                         <div class="skills__skill">C#</div>
-                        <div class="skills__skill">SQL</div>
-                        <div class="skills__skill">.Net</div>
-                        <div class="skills__skill">MS SQL</div>
-               
+                        <div class="skills__skill">Entity Framework Core</div>
+                        <div class="skills__skill">MS SQL Server</div>
+                        <div class="skills__skill">UglyToad.PdfPig (PDF Parsing)</div>
+                        <div class="skills__skill">HtmlAgilityPack (Web Scraping)</div>
+                        <div class="skills__skill">HttpClient / REST API</div>
+                        <div class="skills__skill">Bootstrap 5</div>
+                        <div class="skills__skill">HTML5 &amp; CSS3</div>
                     </div>
                 </div>
                 <div class="project-details__links">
