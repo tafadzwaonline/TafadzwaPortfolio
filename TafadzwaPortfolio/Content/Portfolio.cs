@@ -77,11 +77,11 @@ public static class Profile
 
     public static readonly IReadOnlyList<Role> Experience =
     [
-        new("2020 to now", "Senior Systems Analyst", "Comarsoft Solutions",
+        new("Mar 2022 to now", "Senior Systems Analyst", "Comarsoft Solutions",
             "Leads development and maintenance of enterprise software: turning business requirements into specifications, designing interfaces, building and testing the full stack, deploying, and supporting systems in production."),
-        new("Alongside", "Independent products", "Managefy and public APIs",
-            "Designs, builds and runs Managefy, plus the RBZ exchange rate and ZIMRA tax table APIs that other systems consume."),
-        new("Before 2020", "BSc Computer Science", "University of Zimbabwe",
+        new("Mar 2020 to Nov 2021", "Junior Software Developer and QA Tester", "Escrow Systems",
+            "Built a USSD application for a Ugandan trading company and co-developed a loan-processing credit management system for a local bank. Moved a legacy USSD app's inline SQL into parameterised stored procedures, closing SQL injection holes and speeding up queries by about 30%. Led QA across 10+ web systems and supported the broker office system."),
+        new("Feb 2018 to Feb 2022", "BSc Computer Science", "University of Zimbabwe",
             "Software engineering, databases, algorithms and systems analysis."),
     ];
 
