@@ -1,0 +1,74 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<a class="skip-link" href="@SkipHref">Skip to content</a>
+
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <a href="" class="site-header__name">
+            <img src="assets/jpeg/taf.jpg" alt="" width="36" height="36" class="site-header__photo" />
+            <span>@Profile.Name</span>
+        </a>
+
+        <button type="button"
+                class="menu-button"
+                aria-expanded="@(menuOpen ? "true" : "false")"
+                aria-controls="site-nav"
+                @onclick="ToggleMenu">
+            <span class="menu-button__bars" aria-hidden="true"></span>
+            <span class="visually-hidden">Menu</span>
+        </button>
+
+        <nav id="site-nav" class="site-nav @(menuOpen ? "is-open" : null)" aria-label="Main">
+            <NavLink href="" Match="NavLinkMatch.All">Home</NavLink>
+            <NavLink href="projects">Projects</NavLink>
+            <NavLink href="about">About</NavLink>
+            <NavLink href="contact">Contact</NavLink>
+            <button type="button" class="theme-toggle" onclick="portfolio.toggleTheme()" title="Switch light or dark theme">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor" /></svg>
+                <span class="visually-hidden">Switch light or dark theme</span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<main id="main" tabindex="-1">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <div>
+            <p class="site-footer__name">@Profile.Name</p>
+            <p class="site-footer__note">@Profile.Title, @Profile.Location. This site works offline once you've opened it.</p>
+        </div>
+        <ul class="site-footer__links">
+            <li><a href="mailto:@Profile.Email">Email</a></li>
+            <li><a href="@Profile.WhatsApp" target="_blank" rel="noreferrer">WhatsApp</a></li>
+            <li><a href="@Profile.LinkedIn" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="@Profile.GitHub" target="_blank" rel="noreferrer">GitHub</a></li>
+        </ul>
+        <p class="site-footer__copy">&copy; @DateTime.Today.Year @Profile.Name</p>
+    </div>
+</footer>
+
+@code {
+    private bool menuOpen;
+
+    // A bare "#main" would resolve against <base href> and navigate home, so build the full URL.
+    private string SkipHref => Navigation.Uri.Split('#')[0] + "#main";
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void ToggleMenu() => menuOpen = !menuOpen;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        if (!menuOpen) return;
+        menuOpen = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

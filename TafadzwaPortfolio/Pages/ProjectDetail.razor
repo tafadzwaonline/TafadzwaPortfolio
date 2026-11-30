@@ -1,0 +1,158 @@
+@page "/projects/{Slug}"
+
+@if (project is null)
+{
+    <PageTitle>Project not found | @Profile.Name</PageTitle>
+    <section class="section section--first">
+        <div class="wrap page-head">
+            <h1>That project isn't here</h1>
+            <p>It may have been renamed. <a href="projects">Browse all projects</a>.</p>
+        </div>
+    </section>
+}
+else
+{
+    <PageTitle>@project.Name | @Profile.Name</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@project.Summary" />
+    </HeadContent>
+
+    <article class="case">
+        <header class="section section--first">
+            <div class="wrap">
+                <p class="crumbs"><a href="projects">Projects</a> / @project.Kind.Label()</p>
+                <h1 class="case__title">@project.Name</h1>
+                <p class="case__summary">@project.Summary</p>
+                <div class="actions">
+                    @foreach (var link in project.Links)
+                    {
+                        <a href="@link.Url"
+                           class="button @(link.IsPrimary ? "button--primary" : null) needs-network"
+                           target="@(link.IsDownload ? null : "_blank")"
+                           rel="@(link.IsDownload ? null : "noreferrer")"
+                           download="@(link.IsDownload ? true : null)">@link.Label</a>
+                    }
+                </div>
+                @if (project.Demo is { } demo)
+                {
+                    <p class="case__demo">
+                        Demo sign-in: <code>@demo.Username</code> with password <code>@demo.Password</code>
+                    </p>
+                }
+                else if (project.DemoNote is { } note)
+                {
+                    <p class="case__demo">@note</p>
+                }
+            </div>
+        </header>
+
+        <div class="wrap">
+            <img class="case__hero-img" src="@project.Image" alt="@project.ImageAlt" />
+        </div>
+
+        <section class="section">
+            <div class="wrap case__grid">
+                <div class="case__prose">
+                    <h2>Overview</h2>
+                    @foreach (var paragraph in project.Overview)
+                    {
+                        <p>@paragraph</p>
+                    }
+                </div>
+                <aside class="case__aside">
+                    @if (project.AtAGlance.Count > 0)
+                    {
+                        <h2 class="visually-hidden">At a glance</h2>
+                        <dl class="facts">
+                            @foreach (var fact in project.AtAGlance)
+                            {
+                                <div><dt>@fact.Title</dt><dd>@fact.Text</dd></div>
+                            }
+                        </dl>
+                    }
+                    <h2 class="case__aside-title">Built with</h2>
+                    <ul class="tags">
+                        @foreach (var item in project.Stack)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        @if (project.Features.Count > 0)
+        {
+            <section class="section section--tinted">
+                <div class="wrap">
+                    <h2 class="section__title">What it does</h2>
+                    <dl class="feature-grid">
+                        @foreach (var feature in project.Features)
+                        {
+                            <div><dt>@feature.Title</dt><dd>@feature.Text</dd></div>
+                        }
+                    </dl>
+                </div>
+            </section>
+        }
+
+        @if (project.Architecture.Count > 0)
+        {
+            <section class="section">
+                <div class="wrap">
+                    <h2 class="section__title">How it's built</h2>
+                    <dl class="architecture">
+                        @foreach (var part in project.Architecture)
+                        {
+                            <div><dt>@part.Title</dt><dd>@part.Text</dd></div>
+                        }
+                    </dl>
+                </div>
+            </section>
+        }
+
+        @if (project.Gallery.Count > 0)
+        {
+            <section class="section section--tinted">
+                <div class="wrap">
+                    <h2 class="section__title">Screens</h2>
+                    <div class="gallery">
+                        @foreach (var shot in project.Gallery)
+                        {
+                            <figure>
+                                <a href="@shot.Src" target="_blank" rel="noreferrer">
+                                    <img src="@shot.Src" alt="@shot.Alt" loading="lazy" />
+                                </a>
+                                <figcaption>@shot.Caption</figcaption>
+                            </figure>
+                        }
+                    </div>
+                </div>
+            </section>
+        }
+
+        <nav class="section wrap case__next" aria-label="More projects">
+            <a href="projects">All projects</a>
+            @if (next is not null)
+            {
+                <a href="projects/@next.Slug">Next: @next.Name</a>
+            }
+        </nav>
+    </article>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private Project? project;
+    private Project? next;
+
+    protected override void OnParametersSet()
+    {
+        project = Profile.FindProject(Slug);
+        if (project is null) { next = null; return; }
+        var list = Profile.Projects;
+        var index = list.ToList().IndexOf(project);
+        next = list[(index + 1) % list.Count];
+    }
+}

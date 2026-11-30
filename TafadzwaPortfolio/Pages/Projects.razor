@@ -1,199 +1,36 @@
 @page "/projects"
 
-@layout HeaderLayout
+<PageTitle>Projects | @Profile.Name</PageTitle>
 
-<section id="projects" class="projects sec-pad">
-    <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-bg">
-            <span class="heading-sec__main">Projects</span>
-            <span class="heading-sec__sub">
-                Here is a list of the personal projects i have work on.
-            </span>
-            <span class="heading-sec__sub">
-                <code style="color: red;"><strong>Please note that I own the source codes to these projects.</strong> </code>
-            </span>
+<section class="section section--first">
+    <div class="wrap">
+        <header class="page-head">
+            <h1>Projects</h1>
+            <p>Business systems, APIs and websites I've designed and built. I own the source code for each of them, and most have a live version you can open.</p>
+        </header>
 
-        </h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter" aria-pressed="@(kind is null ? "true" : "false")" @onclick="() => kind = null">
+                All <span>@Profile.Projects.Count</span>
+            </button>
+            @foreach (var k in Enum.GetValues<ProjectKind>())
+            {
+                var count = Profile.Projects.Count(p => p.Kind == k);
+                <button type="button" class="filter" aria-pressed="@(kind == k ? "true" : "false")" @onclick="() => kind = k">
+                    @(k.Label())s <span>@count</span>
+                </button>
+            }
+        </div>
 
-        <div class="projects__content">
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <a href="project-9" class="managefy-project-link" aria-label="View Managefy case study">
-                        <img src="assets/png/managefy_login.png"
-                             alt="Managefy login screen"
-                             class="projects__row-img managefy-screenshot managefy-screenshot--login"
-                             loading="lazy" />
-                    </a>
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">Managefy</h3>
-                    <p class="projects__row-content-desc">
-                        Managefy is a web-based business management platform for quotations, invoices, sale orders, purchase orders, reporting, and ZIMRA fiscalisation. It also includes a secure REST API and mobile app support for quick receipt workflows.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-9'>Case Study</a>
-                </div>
-            </div>
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <a href="project-10" aria-label="View RBZ Exchange Rate API case study">
-                        <img src="assets/png/zwg_exchange.png"
-                             alt="ZWG Exchange Rate Dashboard screen"
-                             class="projects__row-img"
-                             loading="lazy" />
-                    </a>
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">RBZ Exchange Rate API</h3>
-                    <p class="projects__row-content-desc">
-                        A lightweight, high-performance web API that scrapes live exchange rates (such as USD/ZWG) directly from the daily Reserve Bank of Zimbabwe PDF publications, featuring local caching, automatic fallback API retrieval, and an interactive dashboard.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-10'>Case Study</a>
-                </div>
-            </div>
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <a href="project-11" aria-label="View ZIMRA Tax Tables API case study">
-                        <img src="assets/png/zimra_taxtables.png"
-                             alt="ZIMRA Tax Tables Dashboard screen"
-                             class="projects__row-img"
-                             loading="lazy" />
-                    </a>
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">ZIMRA Tax Tables API</h3>
-                    <p class="projects__row-content-desc">
-                        An automated C# Web API that dynamically scrapes, parses, and caches official PAYE tax tables directly from the Zimbabwe Revenue Authority (ZIMRA) website, featuring cache durability, fallback security, and a glassmorphic dashboard UI with failure alert indicators.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-11'>Case Study</a>
-                </div>
-            </div>
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/assethome.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">Asset Management System</h3>
-                    <p class="projects__row-content-desc">
-                        Introducing an innovative web-based Asset Management System designed to streamline your organization's asset tracking and management processes.
-                        This system offers a comprehensive solution to effectively manage your valuable assets such as recording asset information, take inventories, assigning assets to users on short term and long term, asset lending, reporting , calculate asset depreciation and many other functionalities.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-1'>Case Study</a>
-                </div>
-            </div>
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/phoenixhome.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">Inventory Management System</h3>
-                    <p class="projects__row-content-desc">
-                        Introducing an Inventory Management System designed to streamline and optimize inventory tracking and management.
-                        This system provides real-time inventory updates, enhances accuracy, and reduces manual errors.
-                        Key features include automated stock level monitoring, detailed reporting, and user-friendly interfaces for efficient management.
-                        This solution is ideal for businesses seeking to improve their inventory control and operational efficiency
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-2'>Case Study</a>
-                </div>
-            </div>
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <a href="project-6" aria-label="View Salari case study">
-                        <img src="assets/png/salari.png"
-                             alt="Salari Net Salary Calculator screenshot"
-                             class="projects__row-img"
-                             loading="lazy" />
-                    </a>
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">Salari</h3>
-                    <p class="projects__row-content-desc">
-                        Salari is a net salary calculator built with Blazor Server. It allows users to enter their gross salary and estimate their net income. To eliminate static tax table maintenance, the system dynamically consumes a custom ZIMRA PAYE Tax Tables API.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-6'>Case Study</a>
-                </div>
-            </div>
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/MyAGC.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">MyAGC</h3>
-                    <p class="projects__row-content-desc">
-                        The MyAGC Application is an college admission application that applicants may use to apply to over colleges, universities, and community colleges in Africa.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-8'>Case Study</a>
-                </div>
-            </div>
-           @*  <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/radiationhome.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">Radiation Incoporated Website</h3>
-                    <p class="projects__row-content-desc">
-                        Introducing a responsive website for Radiation Incorporated.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-3'>Case Study</a>
-                </div>
-            </div> *@
-          @*   <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/mutezohome.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">Mutezo Law Website</h3>
-                    <p class="projects__row-content-desc">
-                        Introducing a responsive website for Mutezo Law Chambers.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-4'>Case Study</a>
-                </div>
-            </div> *@
-
-            <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/porthome.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">My Portfolio</h3>
-                    <p class="projects__row-content-desc">
-                        Introducing a responsive website portfio for Myself 😁.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-5'>Case Study</a>
-                </div>
-            </div>
-          @*   <div class="projects__row">
-                <div class="projects__row-img-cont">
-                    <img src="assets/png/sparklinghome.png"
-                         alt="Software Screenshot"
-                         class="projects__row-img"
-                         loading="lazy" />
-                </div>
-                <div class="projects__row-content">
-                    <h3 class="projects__row-content-title">OneFast Sparkling Cleaning Website</h3>
-                    <p class="projects__row-content-desc">
-                        Introducing a responsive website for OneFast Sparkling Cleaning.
-                    </p>
-                    <a class='btn btn--med btn--theme dynamicBgClr' href='project-7'>Case Study</a>
-                </div>
-            </div> *@
+        <div class="project-list project-list--full">
+            @foreach (var project in Profile.Projects.Where(p => kind is null || p.Kind == kind))
+            {
+                <ProjectRow Project="project" />
+            }
         </div>
     </div>
 </section>
+
+@code {
+    private ProjectKind? kind;
+}

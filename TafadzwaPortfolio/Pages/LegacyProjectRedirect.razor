@@ -1,0 +1,24 @@
+@* Keeps the old /project-N case study URLs working. Projects 3, 4 and 7 were retired. *@
+@page "/project-1"
+@page "/project-2"
+@page "/project-3"
+@page "/project-4"
+@page "/project-5"
+@page "/project-6"
+@page "/project-7"
+@page "/project-8"
+@page "/project-9"
+@page "/project-10"
+@page "/project-11"
+@inject NavigationManager Navigation
+
+@code {
+    protected override void OnInitialized()
+    {
+        var path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+        var project = int.TryParse(path.Replace("project-", "", StringComparison.OrdinalIgnoreCase), out var id)
+            ? Profile.FindLegacyProject(id)
+            : null;
+        Navigation.NavigateTo(project is null ? "projects" : $"projects/{project.Slug}", replace: true);
+    }
+}

@@ -7,7 +7,7 @@ env:
   AZURE_WEBAPP_NAME: TafadzwaPortfolio20250221023937
   AZURE_WEBAPP_PACKAGE_PATH: TafadzwaPortfolio\published
   CONFIGURATION: Release
-  DOTNET_CORE_VERSION: 7.0.x
+  DOTNET_CORE_VERSION: 10.0.x
   WORKING_DIRECTORY: TafadzwaPortfolio
 jobs:
   build:
@@ -15,10 +15,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v1.8.0
+      uses: actions/setup-dotnet@v4
       with:
-        include-prerelease: True
-        dotnet-version: ${{ env.DOTNET_CORE_VERSION }}
+        global-json-file: global.json
     - name: Restore
       run: dotnet restore "${{ env.WORKING_DIRECTORY }}"
     - name: Build

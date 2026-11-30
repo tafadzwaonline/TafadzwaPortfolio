@@ -1,50 +1,68 @@
 @page "/about"
 
-@layout HeaderLayout
+<PageTitle>About | @Profile.Name</PageTitle>
 
-<section id="about" class="about sec-pad">
-    <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-            <span class="heading-sec__main">About Me</span>
-            <span class="heading-sec__sub">
-                A quick introduction to who I am, what I build, and the
-                technologies I work with.
-            </span>
-        </h2>
-        
-        <div class="about__content">
-            <div class="about__content-main">
-                <h3 class="about__content-title">Get to know me!</h3>
-                <div class="about__content-details">
-                    <p class="about__content-details-para">
-                        Hi, I am <strong>Tafadzwa Kahwai</strong>, a <strong>Systems Developer and Analyst</strong> based in Zimbabwe.
-                        I build practical web, desktop, mobile, and business applications using Microsoft technologies, with a strong focus on clean workflows, reliable data handling, and user-friendly systems.
-                    </p>
-                    <p class="about__content-details-para">
-                        With a BSc in Computer Science and over 4 years of experience building scalable enterprise solutions, I specialize in the full-stack lifecycle of mission-critical software. At Comarsoft Solutions, I serve as a Senior Systems Analyst, where I transform abstract business challenges into functional, high-performance architecture. My work spans the complete SDLC: distilling complex requirements into robust technical specifications, designing user-centric interfaces, and executing full-stack development that keeps systems running at peak performance.
-                    </p>
-                    <p class="about__content-details-para">
-                        My experience covers .NET, SQL, APIs, reporting, and modern application development.
-                        Whether I am building a new system, improving an existing product, or supporting a live project, my goal is to deliver software that is efficient, maintainable, and useful to the people who rely on it.
-                    </p>
-                    <p class="about__content-details-para">
-                        I am open to opportunities where I can contribute, learn, and grow. Connect with me on <a rel="noreferrer"
-                                                                                                                      href="https://www.linkedin.com/in/tafadzwakahwai/"
-                                                                                                                      target="_blank">Linkedin</a> or contact me on <a target="_blank"
-                                                                                                                                                                       rel="noreferrer"
-                                                                                                                                                                       href="https://api.whatsapp.com/send?phone=263784706556">
-                            WhatsApp
-
-                        </a> for consultations or collaborations.
-                        If you have a suitable opportunity that aligns with my skills and experience, please reach out.
-                    </p>
+<section class="section section--first">
+    <div class="wrap about">
+        <header class="page-head">
+            <h1>About me</h1>
+        </header>
+        <div class="about__grid">
+            <div class="prose">
+                <p class="prose__lead">
+                    I'm @Profile.Name, a @Profile.Title.ToLowerInvariant() in @Profile.Location. I turn messy business
+                    processes into software people can rely on every day.
+                </p>
+                <p>
+                    I have a BSc in Computer Science from the University of Zimbabwe and @Profile.YearsOfExperience years of
+                    professional experience. At Comarsoft Solutions I'm a Senior Systems Analyst, leading development and
+                    maintenance of enterprise systems across the whole lifecycle: gathering requirements, writing
+                    specifications, designing interfaces, building the full stack, deploying and supporting it in production.
+                </p>
+                <p>
+                    Outside that role I build my own products. Managefy handles invoicing, ZIMRA fiscalisation and finances
+                    for small businesses on the web and on an Android app that works offline. My RBZ exchange rate and ZIMRA tax
+                    table APIs turn official PDFs into data other systems can use.
+                </p>
+                <p>
+                    I care about software that is efficient, maintainable and easy to use, and about getting details like
+                    currencies, tax rules and audit trails right.
+                </p>
+                <div class="actions">
+                    <a href="contact" class="button button--primary">Get in touch</a>
+                    <a href="@Profile.CvPath" class="button" download="@Profile.CvFileName">Download CV</a>
                 </div>
-                <a href="contact" class="btn btn--med btn--theme dynamicBgClr">Contact</a>
             </div>
-            <div class="about__content-skills">
-                <h3 class="about__content-title">My Skills</h3>
-                <SkillsList />
-            </div>
+            <img class="about__photo" src="assets/jpeg/taf.jpg" alt="@Profile.Name" width="800" height="800" />
         </div>
+    </div>
+</section>
+
+<section class="section section--tinted">
+    <div class="wrap split">
+        <header class="section__head">
+            <h2>Experience and education</h2>
+        </header>
+        <ol class="timeline">
+            @foreach (var role in Profile.Experience)
+            {
+                <li>
+                    <p class="timeline__period">@role.Period</p>
+                    <h3>@role.Title</h3>
+                    <p class="timeline__org">@role.Organisation</p>
+                    <p>@role.Text</p>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split">
+        <header class="section__head">
+            <h2>Skills</h2>
+            <p>The tools I use to take a system from requirements to production.</p>
+        </header>
+        <SkillsList />
     </div>
 </section>

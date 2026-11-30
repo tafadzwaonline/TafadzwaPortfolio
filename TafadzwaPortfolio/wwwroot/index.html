@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <script>
+        // The site is served from the domain root (Azure) and from /tafadzwakahwai/ (IIS).
+        // Point <base> at whichever one this copy is running under, keeping the URL's casing.
+        (function () {
+            var m = location.pathname.match(/^\/tafadzwakahwai\//i);
+            if (m) document.querySelector('base').setAttribute('href', m[0]);
+        })();
+        // Apply the saved theme before first paint to avoid a flash.
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
+        })();
+    </script>
+
+    <title>Tafadzwa Kahwai, Systems Developer and Analyst</title>
+    <meta name="description" content="Tafadzwa Kahwai is a systems developer and analyst in Zimbabwe building invoicing, ZIMRA fiscalisation, payroll and asset systems with .NET, Blazor, SQL Server and .NET MAUI." />
+    <meta name="author" content="Tafadzwa Kahwai" />
+    <meta name="theme-color" content="#132229" />
+    <meta property="og:title" content="Tafadzwa Kahwai, Systems Developer and Analyst" />
+    <meta property="og:site_name" content="Tafadzwa Kahwai" />
+    <meta property="og:description" content="Invoicing, ZIMRA fiscalisation, payroll and asset systems built with .NET, Blazor, SQL Server and .NET MAUI." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/jpeg/taf.jpg" />
+
+    <link rel="icon" href="assets/icon/taf.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/app.css" />
+
+    <!-- Google Analytics. Loads only when online; the site works without it. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QD9ESD1D9K"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-QD9ESD1D9K");
+    </script>
+</head>
+
+<body>
+    <div class="app-note" id="offline-note" role="status" hidden>
+        You're offline. Every page here still works; live demos need a connection.
+    </div>
+    <div class="app-note app-note--update" id="update-note" role="status" hidden>
+        A newer version of this site is ready. <button type="button" onclick="location.reload()">Reload</button>
+    </div>
+
+    <div id="app">
+        <div class="boot">
+            <p class="boot__name">Tafadzwa Kahwai</p>
+            <p class="boot__role">Systems Developer and Analyst</p>
+            <div class="boot__bar" aria-hidden="true"><span></span></div>
+            <p class="boot__status">Loading the portfolio&hellip;</p>
+        </div>
+    </div>
+
+    <noscript>
+        <p class="boot">This portfolio needs JavaScript. You can reach Tafadzwa at kahwaitafadzwa@gmail.com or +263 784 706 556.</p>
+    </noscript>
+
+    <div id="blazor-error-ui">
+        Something went wrong while loading this page.
+        <a href="" class="reload">Reload</a>
+        <button type="button" class="dismiss" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <script src="js/site.js"></script>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

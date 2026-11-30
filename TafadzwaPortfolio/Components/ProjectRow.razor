@@ -1,0 +1,18 @@
+<article class="project-row @(Lead ? "project-row--lead" : null)">
+    <a href="projects/@Project.Slug" class="project-row__media" tabindex="-1" aria-hidden="true">
+        <img src="@Project.Image" alt="" loading="lazy" />
+    </a>
+    <div class="project-row__body">
+        <p class="project-row__kind">@Project.Kind.Label()</p>
+        <h3 class="project-row__title"><a href="projects/@Project.Slug">@Project.Name</a></h3>
+        <p class="project-row__summary">@Project.Summary</p>
+        <p class="project-row__stack">@string.Join(", ", Project.Stack.Take(Lead ? 8 : 5))</p>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = default!;
+
+    /// <summary>Gives the featured project a larger, side-by-side treatment.</summary>
+    [Parameter] public bool Lead { get; set; }
+}

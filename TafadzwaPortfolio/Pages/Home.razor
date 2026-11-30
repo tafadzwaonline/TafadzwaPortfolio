@@ -1,0 +1,64 @@
+@page "/"
+@page "/index"
+
+<PageTitle>@Profile.Name, @Profile.Title</PageTitle>
+
+<section class="hero">
+    <div class="wrap hero__inner">
+        <div class="hero__text">
+            <h1 class="hero__title">I build the software Zimbabwean businesses run on.</h1>
+            <p class="hero__lead">
+                I'm @Profile.Name, a @Profile.Title.ToLowerInvariant() with @Profile.YearsOfExperience years of .NET experience.
+                I design and ship invoicing, fiscalisation, payroll and asset systems, plus the APIs that keep them
+                current with ZIMRA and the Reserve Bank.
+            </p>
+            <div class="actions">
+                <a href="projects" class="button button--primary">See my work</a>
+                <a href="@Profile.CvPath" class="button" download="@Profile.CvFileName">Download CV</a>
+            </div>
+        </div>
+        <CareerReceipt />
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <header class="section__head">
+            <h2>Selected work</h2>
+            <p>Systems I designed and built, most of them live. I own the source code for every project shown here.</p>
+        </header>
+
+        <ProjectRow Project="Profile.Projects[0]" Lead="true" />
+
+        <div class="project-list">
+            @foreach (var project in Profile.Projects.Skip(1).Take(4))
+            {
+                <ProjectRow Project="project" />
+            }
+        </div>
+
+        <p class="section__more"><a href="projects">All @Profile.Projects.Count projects</a></p>
+    </div>
+</section>
+
+<section class="section section--tinted">
+    <div class="wrap split">
+        <header class="section__head">
+            <h2>What I work with</h2>
+            <p>Mostly Microsoft's stack, end to end: from requirements and database design to deployment and support.</p>
+            <p><a href="about">More about me</a></p>
+        </header>
+        <SkillsList />
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap contact-band">
+        <h2>Have a system that needs building or fixing?</h2>
+        <p>I'm open to roles, contracts and collaborations. The quickest way to reach me is WhatsApp or email.</p>
+        <div class="actions">
+            <a href="@Profile.WhatsApp" class="button button--primary" target="_blank" rel="noreferrer">Message on WhatsApp</a>
+            <a href="mailto:@Profile.Email" class="button">Email @Profile.Email</a>
+        </div>
+    </div>
+</section>

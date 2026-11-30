@@ -1,0 +1,16 @@
+<dl class="skills">
+    @foreach (var group in Profile.Skills)
+    {
+        <div class="skills__group">
+            <dt>@group.Title</dt>
+            <dd>
+                <ul>
+                    @foreach (var skill in group.Skills)
+                    {
+                        <li>@skill</li>
+                    }
+                </ul>
+            </dd>
+        </div>
+    }
+</dl>

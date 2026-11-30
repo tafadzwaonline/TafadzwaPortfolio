@@ -1,0 +1,17 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/_framework/*", "/assets/*", "/css/*", "/js/*", "/fonts/*", "/icons/*", "*.{png,jpg,jpeg,gif,ico,svg,webp,css,js,json,wasm,dll,dat,blat,woff2,webmanifest,pdf,apk,docx}"]
+  },
+  "routes": [
+    { "route": "/service-worker.js", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/service-worker-assets.js", "headers": { "Cache-Control": "no-cache" } }
+  ],
+  "mimeTypes": {
+    ".apk": "application/vnd.android.package-archive",
+    ".webmanifest": "application/manifest+json",
+    ".wasm": "application/wasm",
+    ".dat": "application/octet-stream",
+    ".blat": "application/octet-stream"
+  }
+}

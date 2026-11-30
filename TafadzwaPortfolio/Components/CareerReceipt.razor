@@ -1,0 +1,77 @@
+@* A career summary styled as the 80 mm fiscal receipt Managefy prints. *@
+<figure class="receipt" aria-label="Career summary">
+    <div class="receipt__paper">
+        <p class="receipt__head">
+            <strong>@Profile.Name.ToUpperInvariant()</strong>
+            <span>@Profile.Title</span>
+            <span>@Profile.Location</span>
+        </p>
+
+        <p class="receipt__meta">
+            <span>Receipt</span><span>TK-@DateTime.Today.Year</span>
+        </p>
+
+        <table class="receipt__lines">
+            <tbody>
+                <tr><th scope="row">Experience</th><td>@Profile.YearsOfExperience yrs</td></tr>
+                <tr><th scope="row">Live systems</th><td>@Profile.LiveSystemCount</td></tr>
+                <tr><th scope="row">Platforms</th><td>Web, desktop, Android</td></tr>
+                <tr><th scope="row">Currencies</th><td>USD, ZWG</td></tr>
+                <tr><th scope="row">Fiscal devices</th><td>ZIMRA FDMS</td></tr>
+            </tbody>
+        </table>
+
+        <p class="receipt__total">
+            <span>Now</span>
+            <span>Senior Systems Analyst, Comarsoft Solutions</span>
+        </p>
+
+        <div class="receipt__foot">
+            <svg class="receipt__code" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges">
+                @foreach (var (x, y) in Cells)
+                {
+                    <rect x="@x" y="@y" width="1" height="1" />
+                }
+            </svg>
+            <div>
+                <p>
+                    Status: open to opportunities<br />
+                    Verify at @Profile.LinkedInLabel
+                </p>
+                <span class="receipt__stamp" aria-hidden="true">Verified</span>
+            </div>
+        </div>
+    </div>
+</figure>
+
+@code {
+    // A decorative 21x21 pattern in the shape of a QR code: three finder squares plus a
+    // deterministic scatter. It is not scannable and is hidden from assistive technology.
+    private static readonly List<(int X, int Y)> Cells = BuildCells();
+
+    private static List<(int, int)> BuildCells()
+    {
+        var cells = new List<(int, int)>();
+        bool InFinder(int x, int y, int ox, int oy)
+        {
+            int dx = x - ox, dy = y - oy;
+            if (dx is < 0 or > 6 || dy is < 0 or > 6) return false;
+            return dx is 0 or 6 || dy is 0 or 6 || (dx is >= 2 and <= 4 && dy is >= 2 and <= 4);
+        }
+        bool NearFinder(int x, int y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+
+        uint seed = 0x5A17C0DE;
+        for (var y = 0; y < 21; y++)
+        for (var x = 0; x < 21; x++)
+        {
+            if (InFinder(x, y, 0, 0) || InFinder(x, y, 14, 0) || InFinder(x, y, 0, 14))
+            {
+                cells.Add((x, y));
+                continue;
+            }
+            seed = seed * 1664525 + 1013904223;
+            if (!NearFinder(x, y) && (seed >> 24) % 2 == 0) cells.Add((x, y));
+        }
+        return cells;
+    }
+}

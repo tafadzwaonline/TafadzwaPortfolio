@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# CI publish output for the portfolio (see .github/workflows)
+TafadzwaPortfolio/published/
+TafadzwaPortfolio/LatestPortfolio/
+*.rar
